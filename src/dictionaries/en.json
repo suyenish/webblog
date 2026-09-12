@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "siteTitle": "Daulet Suienish — Full-Stack Developer",
+    "siteDescription": "Portfolio and blog of Daulet Suienish, a full-stack developer building fast, thoughtful products end to end."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "Resume",
+    "projects": "Projects",
+    "blog": "Blog",
+    "guestbook": "Guestbook",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Full-Stack Developer",
+    "greeting": "Hi, I'm",
+    "pitch": "I design and ship products end to end — from database schema to pixel-perfect UI. This site is both my portfolio and my blog.",
+    "ctaProjects": "View my work",
+    "ctaContact": "Get in touch",
+    "scroll": "Scroll"
+  },
+  "home": {
+    "aboutTitle": "About",
+    "aboutMore": "More about me",
+    "skillsTitle": "Toolbox",
+    "projectsTitle": "Selected work",
+    "projectsMore": "All projects",
+    "postsTitle": "From the blog",
+    "postsMore": "All posts",
+    "ctaTitle": "Let's build something",
+    "ctaBody": "Have a project in mind, or just want to talk shop? My inbox is open.",
+    "ctaButton": "Say hello"
+  },
+  "projects": {
+    "heading": "Projects",
+    "subheading": "A selection of things I've built, from side projects to production systems.",
+    "allFilter": "All",
+    "viewProject": "View case study",
+    "liveDemo": "Live demo",
+    "sourceCode": "Source",
+    "role": "Role",
+    "year": "Year",
+    "stack": "Stack",
+    "back": "Back to projects"
+  },
+  "blog": {
+    "heading": "Blog",
+    "subheading": "Notes on building things, in English, 한국어, and русский.",
+    "readMore": "Read more",
+    "minRead": "min read",
+    "empty": "No posts yet — check back soon.",
+    "untranslatedNotice": "This post isn't translated yet, showing the English version."
+  },
+  "blogPost": {
+    "back": "Back to blog",
+    "views": "views",
+    "like": "Like",
+    "liked": "Liked",
+    "share": "Copy link",
+    "shareCopied": "Link copied!"
+  },
+  "guestbook": {
+    "heading": "Guestbook",
+    "subheading": "Leave a note — say hi, ask a question, or tell me what you're building.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Jane Doe",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Say something nice...",
+    "submit": "Sign the guestbook",
+    "submitting": "Sending...",
+    "success": "Thanks for signing!",
+    "empty": "Be the first to sign the guestbook.",
+    "error": "Something went wrong. Try again.",
+    "rateLimited": "Please wait a moment before posting again."
+  },
+  "contact": {
+    "heading": "Contact",
+    "subheading": "The fastest way to reach me is email. I'm also around on these platforms.",
+    "emailLabel": "Email",
+    "socialsLabel": "Elsewhere",
+    "copyEmail": "Copy email",
+    "copied": "Copied!"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "builtWith": "Built with Next.js, TypeScript & a bit too much coffee."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "The page you're looking for doesn't exist or has moved.",
+    "back": "Back home"
+  },
+  "themeToggle": {
+    "light": "Light mode",
+    "dark": "Dark mode"
+  }
+}

@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal site & blog
 
-## Getting Started
+A trilingual (EN / KO / RU) personal portfolio and blog, built with Next.js 16 (App Router), TypeScript, Tailwind CSS, and Framer Motion. It has a small real backend (SQLite via `better-sqlite3`) powering a blog like/view counter and a public guestbook.
 
-First, run the development server:
+## Running it
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — it redirects to `/en`, `/ko`, or `/ru` based on your browser's language.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build && npm run start   # production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The SQLite database is created automatically at `data/blog.db` on first run (gitignored).
 
-## Learn More
+## Before you publish or send this out
 
-To learn more about Next.js, take a look at the following resources:
+Everything below is placeholder content, clearly marked so it can't be mistaken for real information. Replace it before attaching this anywhere:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **[`src/content/profile.ts`](src/content/profile.ts)** — your name, role, bio, `about` paragraphs, work/education history, skills, social links, and contact email. Every field that needs a real answer is marked `TODO`.
+2. **[`src/content/blog/`](src/content/blog/)** — two starter posts (`hello-world`, `how-this-site-works`) already written in all three languages. Add your own posts as `.mdx` files under `en/`, `ko/`, `ru/` (same filename = same post across languages; if a translation is missing, the site falls back to the English version automatically).
+3. **[`src/dictionaries/{en,ko,ru}.json`](src/dictionaries)** — UI copy (nav labels, buttons, section headings). Only touch these if you want to change wording, not content.
+4. The Korean and Russian copy throughout (dictionaries, profile, blog posts) was written by Claude. It reads naturally, but if you're a native speaker of either, it's worth a proofreading pass before this goes in front of employers.
+5. Swap the placeholder favicon/OG image if you want one (not set up yet).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How it's put together
 
-## Deploy on Vercel
+- **i18n**: `src/app/[locale]/...` routing (`en` / `ko` / `ru`), locale detection + redirect in `src/proxy.ts`, UI strings from `src/dictionaries/*.json` via `getDictionary()`.
+- **Blog**: MDX files parsed with `gray-matter`, rendered with `next-mdx-remote/rsc` as a Server Component (`src/lib/posts.ts`, `src/components/MDXContent.tsx`).
+- **Backend**: `src/lib/db.ts` (SQLite) + route handlers under `src/app/api/` power the per-post view/like counters and the guestbook. See [`src/app/[locale]/blog/[slug]/how-this-site-works.mdx`](src/content/blog/en/how-this-site-works.mdx) — it's a real walkthrough of the stack, written about itself.
+- **Design**: dark, motion-forward theme (Framer Motion scroll reveals, magnetic buttons, tilt cards, an animated node-network hero). Light/dark toggle persists via `localStorage`; color tokens live in `src/app/globals.css`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploying
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Any Node.js host works (the guestbook/counters need a persistent filesystem for the SQLite file, so serverless/static-export platforms like plain Vercel static hosting won't keep that data — a Vercel deployment with the Node runtime, Railway, Render, or a small VPS all work fine). Static export (`next export`) is not compatible with the API routes or proxy.

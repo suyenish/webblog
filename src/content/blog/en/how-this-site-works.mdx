@@ -1,0 +1,36 @@
+---
+title: "How This Site Works: Next.js, Custom i18n, and a Tiny Backend"
+date: "2026-08-27"
+excerpt: "A tour of the stack behind this portfolio — routing, translations, and a SQLite-backed guestbook."
+tags: ["nextjs", "typescript", "architecture"]
+---
+
+A quick tour of the stack, for anyone curious (or evaluating me for a full-stack role — hi 👋).
+
+## Routing & translations
+
+Every route lives under an `app/[locale]/...` segment, where `locale` is one of `en`, `ko`, or `ru`. A small `middleware.ts` inspects the `Accept-Language` header on the first visit and redirects `/` to the right locale; after that, a `LocaleSwitcher` component swaps the segment while keeping you on the same page.
+
+UI strings live in per-locale JSON dictionaries rather than a heavier i18n framework:
+
+```ts
+export async function getDictionary(locale: Locale) {
+  return dictionaries[locale]();
+}
+```
+
+Longer content — project descriptions, experience, bios — is modeled as `{ en, ko, ru }` objects right next to each other in the source, so updating a translation means editing one small object instead of hunting across files.
+
+## The blog
+
+Posts are `.mdx` files under `content/blog/<locale>/<slug>.mdx`, parsed with `gray-matter` for frontmatter and rendered with `next-mdx-remote/rsc` as a React Server Component — no client-side JS needed just to show a paragraph. If a post hasn't been translated yet, the site quietly falls back to the English version instead of 404ing.
+
+## A real backend
+
+The view counter, like button, and [guestbook](/en/guestbook) are backed by an embedded SQLite database (`better-sqlite3`) and a few route handlers under `app/api`. Nothing fancy — a `post_stats` table for views and likes, a `post_likes` table to stop the same visitor from liking a post fifty times, and a `guestbook` table with a light rate limit per IP. It's a small surface, but a real one: persisted state, validated input, and endpoints you can actually curl.
+
+## Motion
+
+Scroll reveals, the hero's node network, and the magnetic buttons all run on Framer Motion, gated behind `prefers-reduced-motion` so the site stays comfortable for anyone who'd rather not watch things drift around.
+
+If you want to see the rest, the [guestbook](/en/guestbook) is a good next stop — or [get in touch](/en/contact) if you'd like to talk shop.
