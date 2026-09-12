@@ -38,7 +38,6 @@ export async function POST(req: NextRequest) {
 
   try {
     await initDb();
-    rateLimit.set(ip, now);
     const createdAt = new Date().toISOString();
     const sql = getDb();
     const rows = await sql`
@@ -47,6 +46,7 @@ export async function POST(req: NextRequest) {
       RETURNING id, name, message, locale, created_at
     ` as Record<string, unknown>[];
     const row = rows[0];
+    rateLimit.set(ip, now);
     return NextResponse.json(row, { status: 201 });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
