@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Redis } from "@upstash/redis";
+import { Ratelimit } from "@upstash/ratelimit";
 import { getDb, initDb } from "@/lib/db";
 
-const rateLimit = new Map<string, number>();
-const WINDOW_MS = 30_000;
+const redis = Redis.fromEnv();
+const ratelimit = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(1, "30s"),
+});
 
 export async function GET() {
   await initDb();
@@ -18,9 +23,8 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const now = Date.now();
-  const last = rateLimit.get(ip);
-  if (last && now - last < WINDOW_MS) {
+  const { success } = await ratelimit.limit(ip);
+  if (!success) {
     return NextResponse.json(
       { error: "Please wait a moment before posting again." },
       { status: 429 }
@@ -45,9 +49,7 @@ export async function POST(req: NextRequest) {
       VALUES (${name}, ${message}, ${locale}, ${createdAt})
       RETURNING id, name, message, locale, created_at
     ` as Record<string, unknown>[];
-    const row = rows[0];
-    rateLimit.set(ip, now);
-    return NextResponse.json(row, { status: 201 });
+    return NextResponse.json(rows[0], { status: 201 });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     return NextResponse.json({ error: msg }, { status: 500 });
