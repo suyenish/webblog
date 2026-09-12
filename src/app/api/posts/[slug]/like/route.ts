@@ -23,7 +23,7 @@ export async function POST(
 
   const existing = await sql`
     SELECT 1 FROM post_likes WHERE slug = ${slug} AND visitor_id = ${visitorId}
-  `;
+  ` as unknown[];
 
   let liked: boolean;
   if (existing.length > 0) {
@@ -36,8 +36,8 @@ export async function POST(
     liked = true;
   }
 
-  const [row] = await sql`SELECT likes FROM post_stats WHERE slug = ${slug}`;
-  return NextResponse.json({ likes: row.likes, liked });
+  const rows = await sql`SELECT likes FROM post_stats WHERE slug = ${slug}` as { likes: number }[];
+  return NextResponse.json({ likes: rows[0]?.likes ?? 0, liked });
 }
 
 export async function GET(
@@ -50,10 +50,11 @@ export async function GET(
   await initDb();
   const sql = getDb();
 
-  const [row] = await sql`SELECT likes FROM post_stats WHERE slug = ${slug}`;
+  const getRows = await sql`SELECT likes FROM post_stats WHERE slug = ${slug}` as { likes: number }[];
+  const row = getRows[0];
 
   const liked = visitorId
-    ? (await sql`SELECT 1 FROM post_likes WHERE slug = ${slug} AND visitor_id = ${visitorId}`).length > 0
+    ? ((await sql`SELECT 1 FROM post_likes WHERE slug = ${slug} AND visitor_id = ${visitorId}`) as unknown[]).length > 0
     : false;
 
   return NextResponse.json({ likes: row?.likes ?? 0, liked });

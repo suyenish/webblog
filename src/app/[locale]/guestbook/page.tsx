@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { isLocale, getDictionary } from "@/lib/i18n";
-import db from "@/lib/db";
+import { getDb, initDb } from "@/lib/db";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import GuestbookBoard from "@/components/GuestbookBoard";
@@ -22,9 +22,11 @@ export default async function GuestbookPage({
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
 
-  const entries = db
-    .prepare("SELECT id, name, message, locale, created_at FROM guestbook ORDER BY id DESC LIMIT 50")
-    .all() as EntryRow[];
+  await initDb();
+  const sql = getDb();
+  const entries = await sql`
+    SELECT id, name, message, locale, created_at FROM guestbook ORDER BY id DESC LIMIT 50
+  ` as EntryRow[];
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-24 sm:px-8">

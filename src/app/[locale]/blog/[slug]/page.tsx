@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { isLocale, getDictionary, locales } from "@/lib/i18n";
 import { getPost, getAllSlugs } from "@/lib/posts";
-import db from "@/lib/db";
+import { getDb, initDb } from "@/lib/db";
 import Reveal from "@/components/Reveal";
 import MDXContent from "@/components/MDXContent";
 import ViewCounter from "@/components/ViewCounter";
@@ -34,9 +34,9 @@ export default async function BlogPostPage({
   if (!post) notFound();
   const dict = await getDictionary(locale);
 
-  const stats = db
-    .prepare("SELECT views, likes FROM post_stats WHERE slug = ?")
-    .get(slug) as { views: number; likes: number } | undefined;
+  await initDb();
+  const sql = getDb();
+  const [stats] = await sql`SELECT views, likes FROM post_stats WHERE slug = ${slug}` as { views: number; likes: number }[];
 
   return (
     <article className="mx-auto max-w-2xl px-6 py-24 sm:px-8">

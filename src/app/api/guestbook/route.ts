@@ -40,11 +40,12 @@ export async function POST(req: NextRequest) {
   rateLimit.set(ip, now);
   const createdAt = new Date().toISOString();
   const sql = getDb();
-  const [row] = await sql`
+  const rows = await sql`
     INSERT INTO guestbook (name, message, locale, created_at)
     VALUES (${name}, ${message}, ${locale}, ${createdAt})
     RETURNING id, name, message, locale, created_at
-  `;
+  ` as Record<string, unknown>[];
+  const row = rows[0];
 
   return NextResponse.json(row, { status: 201 });
 }
