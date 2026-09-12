@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import db from "@/lib/db";
+import { getDb, initDb } from "@/lib/db";
 
 export async function POST(
   req: NextRequest,
@@ -13,30 +13,30 @@ export async function POST(
     return NextResponse.json({ error: "invalid visitor id" }, { status: 400 });
   }
 
-  db.prepare(
-    `INSERT INTO post_stats (slug, views, likes) VALUES (?, 0, 0)
-     ON CONFLICT(slug) DO NOTHING`
-  ).run(slug);
+  await initDb();
+  const sql = getDb();
 
-  const existing = db
-    .prepare("SELECT 1 FROM post_likes WHERE slug = ? AND visitor_id = ?")
-    .get(slug, visitorId);
+  await sql`
+    INSERT INTO post_stats (slug, views, likes) VALUES (${slug}, 0, 0)
+    ON CONFLICT (slug) DO NOTHING
+  `;
+
+  const existing = await sql`
+    SELECT 1 FROM post_likes WHERE slug = ${slug} AND visitor_id = ${visitorId}
+  `;
 
   let liked: boolean;
-  if (existing) {
-    db.prepare("DELETE FROM post_likes WHERE slug = ? AND visitor_id = ?").run(slug, visitorId);
-    db.prepare("UPDATE post_stats SET likes = MAX(0, likes - 1) WHERE slug = ?").run(slug);
+  if (existing.length > 0) {
+    await sql`DELETE FROM post_likes WHERE slug = ${slug} AND visitor_id = ${visitorId}`;
+    await sql`UPDATE post_stats SET likes = GREATEST(0, likes - 1) WHERE slug = ${slug}`;
     liked = false;
   } else {
-    db.prepare("INSERT INTO post_likes (slug, visitor_id) VALUES (?, ?)").run(slug, visitorId);
-    db.prepare("UPDATE post_stats SET likes = likes + 1 WHERE slug = ?").run(slug);
+    await sql`INSERT INTO post_likes (slug, visitor_id) VALUES (${slug}, ${visitorId})`;
+    await sql`UPDATE post_stats SET likes = likes + 1 WHERE slug = ${slug}`;
     liked = true;
   }
 
-  const row = db.prepare("SELECT likes FROM post_stats WHERE slug = ?").get(slug) as {
-    likes: number;
-  };
-
+  const [row] = await sql`SELECT likes FROM post_stats WHERE slug = ${slug}`;
   return NextResponse.json({ likes: row.likes, liked });
 }
 
@@ -47,12 +47,13 @@ export async function GET(
   const { slug } = await params;
   const visitorId = req.nextUrl.searchParams.get("visitorId") ?? "";
 
-  const row = db.prepare("SELECT likes FROM post_stats WHERE slug = ?").get(slug) as
-    | { likes: number }
-    | undefined;
+  await initDb();
+  const sql = getDb();
+
+  const [row] = await sql`SELECT likes FROM post_stats WHERE slug = ${slug}`;
 
   const liked = visitorId
-    ? !!db.prepare("SELECT 1 FROM post_likes WHERE slug = ? AND visitor_id = ?").get(slug, visitorId)
+    ? (await sql`SELECT 1 FROM post_likes WHERE slug = ${slug} AND visitor_id = ${visitorId}`).length > 0
     : false;
 
   return NextResponse.json({ likes: row?.likes ?? 0, liked });

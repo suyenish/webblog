@@ -1,13 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-import db from "@/lib/db";
+import { getDb, initDb } from "@/lib/db";
 
 const rateLimit = new Map<string, number>();
 const WINDOW_MS = 30_000;
 
 export async function GET() {
-  const rows = db
-    .prepare("SELECT id, name, message, locale, created_at FROM guestbook ORDER BY id DESC LIMIT 50")
-    .all();
+  await initDb();
+  const sql = getDb();
+  const rows = await sql`
+    SELECT id, name, message, locale, created_at
+    FROM guestbook
+    ORDER BY id DESC
+    LIMIT 50
+  `;
   return NextResponse.json(rows);
 }
 
@@ -31,15 +36,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Name and message are required." }, { status: 400 });
   }
 
+  await initDb();
   rateLimit.set(ip, now);
   const createdAt = new Date().toISOString();
-  db.prepare(
-    "INSERT INTO guestbook (name, message, locale, created_at) VALUES (?, ?, ?, ?)"
-  ).run(name, message, locale, createdAt);
-
-  const row = db
-    .prepare("SELECT id, name, message, locale, created_at FROM guestbook WHERE id = last_insert_rowid()")
-    .get();
+  const sql = getDb();
+  const [row] = await sql`
+    INSERT INTO guestbook (name, message, locale, created_at)
+    VALUES (${name}, ${message}, ${locale}, ${createdAt})
+    RETURNING id, name, message, locale, created_at
+  `;
 
   return NextResponse.json(row, { status: 201 });
 }
