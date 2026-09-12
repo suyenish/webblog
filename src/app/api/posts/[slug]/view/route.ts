@@ -14,8 +14,8 @@ export async function POST(
     ON CONFLICT (slug) DO UPDATE SET views = post_stats.views + 1
   `;
 
-  const [row] = await sql`SELECT views, likes FROM post_stats WHERE slug = ${slug}`;
-  return NextResponse.json(row);
+  const rows = await sql`SELECT views, likes FROM post_stats WHERE slug = ${slug}` as { views: number; likes: number }[];
+  return NextResponse.json(rows[0]);
 }
 
 export async function GET(
@@ -26,6 +26,6 @@ export async function GET(
   await initDb();
   const sql = getDb();
 
-  const [row] = await sql`SELECT views, likes FROM post_stats WHERE slug = ${slug}`;
-  return NextResponse.json(row ?? { views: 0, likes: 0 });
+  const rows = await sql`SELECT views, likes FROM post_stats WHERE slug = ${slug}` as { views: number; likes: number }[];
+  return NextResponse.json(rows[0] ?? { views: 0, likes: 0 });
 }

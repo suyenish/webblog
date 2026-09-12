@@ -36,7 +36,8 @@ export default async function BlogPostPage({
 
   await initDb();
   const sql = getDb();
-  const [stats] = await sql`SELECT views, likes FROM post_stats WHERE slug = ${slug}` as { views: number; likes: number }[];
+  const statsRows = await sql`SELECT views, likes FROM post_stats WHERE slug = ${slug}` as { views: number; likes: number }[];
+  const stats = statsRows[0];
 
   return (
     <article className="mx-auto max-w-2xl px-6 py-24 sm:px-8">
