@@ -36,16 +36,20 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Name and message are required." }, { status: 400 });
   }
 
-  await initDb();
-  rateLimit.set(ip, now);
-  const createdAt = new Date().toISOString();
-  const sql = getDb();
-  const rows = await sql`
-    INSERT INTO guestbook (name, message, locale, created_at)
-    VALUES (${name}, ${message}, ${locale}, ${createdAt})
-    RETURNING id, name, message, locale, created_at
-  ` as Record<string, unknown>[];
-  const row = rows[0];
-
-  return NextResponse.json(row, { status: 201 });
+  try {
+    await initDb();
+    rateLimit.set(ip, now);
+    const createdAt = new Date().toISOString();
+    const sql = getDb();
+    const rows = await sql`
+      INSERT INTO guestbook (name, message, locale, created_at)
+      VALUES (${name}, ${message}, ${locale}, ${createdAt})
+      RETURNING id, name, message, locale, created_at
+    ` as Record<string, unknown>[];
+    const row = rows[0];
+    return NextResponse.json(row, { status: 201 });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ error: msg }, { status: 500 });
+  }
 }
