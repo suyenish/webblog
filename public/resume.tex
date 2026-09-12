@@ -1,179 +1,99 @@
-%-------------------------
-% Resume in LaTeX — Jake's Template
-% Adapted for Daulet Suienish
-%------------------------
-
-\documentclass[letterpaper,11pt]{article}
-
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
+% Final CV source generated from the approved content.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
 \usepackage{enumitem}
+\usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
-\usepackage{tabularx}
-\input{glyphtounicode}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
-
-\urlstyle{same}
-\raggedbottom
-\raggedright
-\setlength{\tabcolsep}{0in}
-
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-
-\pdfgentounicode=1
-
-\newcommand{\resumeItem}[1]{
-  \item\small{{#1 \vspace{-2pt}}}
-}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
+\usepackage{parskip}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.25em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+\newcommand{\entry}[2]{\textbf{#1}\hfill #2\par}
+\newcommand{\role}[2]{\textit{#1}\hfill #2\par}
 \begin{document}
-
-%----------HEADING----------
 \begin{center}
-    \textbf{\Huge \scshape Daulet Suienish} \\ \vspace{1pt}
-    \small Seoul, South Korea $|$
-    \href{mailto:dauletsuyenish2308@gmail.com}{\underline{dauletsuyenish2308@gmail.com}} $|$
-    \href{https://linkedin.com/in/suienish}{\underline{linkedin.com/in/suienish}} $|$
-    \href{https://github.com/suyenish}{\underline{github.com/suyenish}}
+{\LARGE \textbf{DAULET SUIENISH}}\\[3pt]
+Busan, South Korea \textbar{} Open to relocation to Seoul\\
+\href{mailto:dauletsuyenish2308@gmail.com}{dauletsuyenish2308@gmail.com}
+\textbar{} \href{https://linkedin.com/in/suienish}{linkedin.com/in/suienish}
+\textbar{} \href{https://github.com/suyenish}{github.com/suyenish}\\
+Portfolio: \href{https://suienish.vercel.app}{suienish.vercel.app}
 \end{center}
-
-%-----------EDUCATION-----------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Pusan National University}{Busan, South Korea}
-      {B.S. in Computer Science \& Engineering}{2021 -- 2026}
-      \resumeItemListStart
-        \resumeItem{Graduated from one of South Korea's top national universities, majoring in Computer Science \& Engineering.}
-        \resumeItem{Core coursework: algorithms, data structures, operating systems, database systems, and computer networks.}
-        \resumeItem{Completed software engineering and object-oriented design courses in Korean — a second language.}
-      \resumeItemListEnd
-    \resumeSubheading
-      {IITU --- International IT University}{Almaty, Kazakhstan}
-      {Business Analytics (Discontinued)}{2019 -- 2020}
-      \resumeItemListStart
-        \resumeItem{Left after one year to pursue a more technical, engineering-focused path abroad.}
-      \resumeItemListEnd
-    \resumeSubheading
-      {NIS --- Nazarbayev Intellectual School}{Taldykorgan, Kazakhstan}
-      {Secondary Education}{2013 -- 2019}
-      \resumeItemListStart
-        \resumeItem{Elite state school with highly competitive admission. Trilingual curriculum: Kazakh, Russian, and English.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
-
-%-----------EXPERIENCE-----------
-\section{Experience}
-  \resumeSubHeadingListStart
-
-    \resumeSubheading
-      {Consulate General of the Republic of Kazakhstan}{Busan, South Korea}
-      {Full-Stack Developer \& Technical Project Lead (Contract)}{Jan 2025 -- Jun 2026}
-      \resumeItemListStart
-        \resumeItem{Proactively identified operational inefficiencies and independently engineered a custom internal software solution — leadership approved and expanded the mandate.}
-        \resumeItem{Built a full-stack system that digitized legacy paper-based databases and automated certificate issuance, eliminating manual data entry and cutting document processing time dramatically.}
-        \resumeItem{Recognised by the Consul General for analytical and execution skills; led all internal digital transformation (DX) initiatives across the consulate.}
-        \resumeItem{Acted as technical-to-diplomatic bridge: led vendor negotiations, conducted business systems analysis, and defined technical roadmaps in a B2G environment.}
-        \resumeItem{Applied data analysis to identify bottlenecks and delivered data-backed recommendations that improved overall consulate workflow efficiency.}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Tinker Tech}{Almaty, Kazakhstan (Remote)}
-      {Full-Stack / Back-End Developer}{Jul 2024 -- Jun 2026}
-      \resumeItemListStart
-        \resumeItem{Architected high-concurrency microservices for fintech platforms using Java Spring Boot + JPA; fault tolerance and transaction integrity were non-negotiable.}
-        \resumeItem{Built data-heavy frontends with React, TypeScript, and Next.js using clean component architecture and TanStack Query.}
-        \resumeItem{Designed event-driven pipelines with Apache Kafka and RabbitMQ to decouple services and integrate third-party APIs (KYC, telematics).}
-        \resumeItem{Cut average API response times by 30\%+ through Redis caching and PostgreSQL query optimisation.}
-        \resumeItem{Containerised and orchestrated services on AWS with Docker + Kubernetes; maintained zero-downtime CI/CD via GitHub Actions.}
-        \resumeItem{Operated fully remote while completing a full-time university degree, independently managing deliverables and code reviews.}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {KazMicroFinance (KMF)}{Almaty, Kazakhstan}
-      {Data Analytics Intern}{Jun 2020 -- Dec 2020}
-      \resumeItemListStart
-        \resumeItem{Wrote and optimised complex SQL queries to extract, transform, and aggregate high-volume transactional and credit portfolio data.}
-        \resumeItem{Automated data cleaning and weekly reporting with Python (Pandas/NumPy), reducing manual processing time by 40\%.}
-        \resumeItem{Built interactive Power BI dashboards for branch-level KPIs and loan portfolio performance used by executive leadership.}
-        \resumeItem{Performed EDA on micro-loan metrics to support senior risk analysts in credit scoring evaluation.}
-      \resumeItemListEnd
-
-  \resumeSubHeadingListEnd
-
-%-----------PROJECTS-----------
-\section{Projects}
-    \resumeSubHeadingListStart
-      \resumeProjectHeading
-          {\textbf{Parkinson's Early Detection} $|$ \emph{Python, Deep Learning, React, TypeScript, Niivue, REST API, Vercel}}{2026}
-          \resumeItemListStart
-            \resumeItem{Trained a deep learning model on NIfTI MRI brain scans to detect early-stage Parkinson's biomarkers before clinical symptoms emerge.}
-            \resumeItem{Built an interactive 3D brain scan viewer in React using Niivue; deployed inference via REST API on Vercel.}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{Smart Room Climate Controller} $|$ \emph{C, Microcontroller, Embedded Systems, Circuit Design}}{2024}
-          \resumeItemListStart
-            \resumeItem{Built a microcontroller device that monitors temperature and humidity in real time, automatically activating a humidifier or ventilation system when thresholds are crossed.}
-            \resumeItem{Wrote real-time firmware in C, coordinating multiple sensors and actuators on a custom-designed circuit.}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{Assistive Obstacle Navigation Device} $|$ \emph{C, Ultrasonic Sensors, Microcontroller, Haptic Feedback}}{2023}
-          \resumeItemListStart
-            \resumeItem{Built a wearable device detecting obstacles in a 180\textdegree{} arc with real-time haptic and audio feedback calibrated to distance.}
-            \resumeItem{Designed for single-hand operation; iterated form factor significantly based on end-user testing.}
-          \resumeItemListEnd
-    \resumeSubHeadingListEnd
-
-%-----------TECHNICAL SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Frontend}{: React, Next.js, TypeScript, TanStack Query, Tailwind CSS} \\
-     \textbf{Backend}{: Java, Spring Boot, JPA / Hibernate, Node.js, NestJS, REST APIs} \\
-     \textbf{Data \& Messaging}{: PostgreSQL, MySQL, Redis, Apache Kafka, RabbitMQ} \\
-     \textbf{Infra \& Tooling}{: AWS, Docker, Kubernetes, GitHub Actions, CI/CD}
-    }}
- \end{itemize}
-
+\section*{SUMMARY}
+Full-stack software engineer with professional experience developing internal business systems, backend services, and cloud-based applications. Experienced in Java/Spring Boot, React/Next.js, TypeScript, Python, REST APIs, relational databases, and AWS. Strong background in product development, system integration, database design, and deploying applications across cloud and server environments.
+\section*{TECHNICAL SKILLS}
+\textbf{Languages:} Java, TypeScript, JavaScript, Python, SQL, C\\
+\textbf{Frontend:} React, Next.js, HTML, CSS, TanStack Query, Tailwind CSS\\
+\textbf{Backend:} Spring Boot, JPA/Hibernate, Node.js, NestJS, Flask, REST APIs\\
+\textbf{Databases:} PostgreSQL, MariaDB, MySQL, Redis, Neon Postgres\\
+\textbf{Cloud \& Infrastructure:} AWS EC2, AWS S3, Vercel, Docker, Kubernetes, GitHub Actions, CI/CD\\
+\textbf{Messaging \& APIs:} Apache Kafka, RabbitMQ, third-party API integration\\
+\textbf{Other:} Git, GitHub, serverless applications, distributed rate limiting, data analysis
+\section*{EXPERIENCE}
+\entry{Consulate General of the Republic of Kazakhstan --- Busan, South Korea}{}
+\role{Full-Stack Developer \& Technical Project Lead}{January 2025 -- June 2026}
+\begin{itemize}
+\item Designed and developed an internal web-based system that automated the generation of multiple consular certificates and official documents.
+\item Reduced the time required to prepare one certificate from approximately 15 minutes to 1--2 minutes, depending on the document type.
+\item Built application functionality for document generation, database management, document history, and automated PDF output.
+\item Created a searchable database of issued documents, allowing consulate employees to verify document data, issuance dates, and related information from their own computers.
+\item Developed an automated monthly reporting workflow that compiled document records according to Ministry of Foreign Affairs reporting requirements.
+\item Delivered a secure local-network application because the system handled sensitive citizen information and was not intended for public internet access.
+\item Improved administrative efficiency across the consulate and significantly reduced the monthly reporting workload of the Vice-Consul.
+\item Conducted business systems analysis, identified workflow bottlenecks, and translated operational requirements into practical software solutions.
+\end{itemize}
+\entry{Tinker Tech --- Almaty, Kazakhstan \textbar{} Remote}{}
+\role{Full-Stack / Back-End Developer}{July 2024 -- July 2026}
+\begin{itemize}
+\item Joined initially as a paid software-development intern and transitioned to full-time employment after two months based on technical performance and fit with the company's engineering work.
+\item Contributed to approximately three projects in depth and supported an additional four to five projects across different client and outsourcing engagements.
+\item Developed backend services for fintech and business applications using Java, Spring Boot, JPA, and Hibernate.
+\item Built frontend applications with React, TypeScript, and Next.js using reusable components and TanStack Query for server-state management.
+\item Designed and integrated REST APIs and service-to-service communication for application features and third-party platforms.
+\item Improved average API response times by more than 30\% through Redis caching, PostgreSQL query optimization, and backend performance improvements.
+\item Worked with event-driven architectures and messaging systems, including Apache Kafka and RabbitMQ, to support asynchronous processing and communication between services.
+\item Used Docker, AWS, Kubernetes, and GitHub Actions to support application deployment, environment management, and CI/CD workflows.
+\item Collaborated remotely with developers across multiple projects, contributing to implementation, debugging, code reviews, and delivery of production features.
+\end{itemize}
+\entry{KazMicroFinance (KMF) --- Almaty, Kazakhstan}{}
+\role{Data Analytics Intern}{June 2020 -- December 2020}
+\begin{itemize}
+\item Wrote SQL queries to extract, transform, and aggregate transactional and credit-portfolio data.
+\item Automated data cleaning and weekly reporting using Python, Pandas, and NumPy, reducing manual processing time by approximately 40\%.
+\item Built Power BI dashboards for branch-level KPIs and loan-portfolio performance.
+\item Performed exploratory data analysis to support credit-scoring evaluation and business reporting.
+\end{itemize}
+\section*{PROJECTS}
+\entry{Personal Portfolio \& Blog \textbar{} Next.js 16, TypeScript, Neon Postgres, Upstash Redis, Vercel}{}
+\href{https://suienish.vercel.app}{suienish.vercel.app}
+\begin{itemize}
+\item Built a multilingual portfolio and blog in English, Korean, and Russian, including project showcases, a resume page, and a guestbook.
+\item Implemented persistent blog post views and likes, along with guestbook functionality using Neon serverless Postgres.
+\item Added distributed rate limiting with an Upstash Redis sliding window to protect the guestbook API across serverless instances.
+\item Deployed the application to Vercel with a custom domain, using the Next.js App Router for static and dynamic routes.
+\end{itemize}
+\entry{Parkinson's Disease Medical Imaging Platform \textbar{} Python, Deep Learning, React, Next.js, TypeScript, Flask, MariaDB, AWS}{}
+\begin{itemize}
+\item Developed a web application for uploading, processing, and visualizing 3D medical images for a Parkinson's disease research project.
+\item Built the frontend with Next.js and React, including image-upload workflows, result displays, and interactive medical-image visualization using Niivue.
+\item Developed Flask REST API functionality to connect the web application with Python-based image-processing and machine-learning services.
+\item Integrated AWS S3 for medical-image storage, AWS EC2 for backend and model-processing services, and MariaDB for metadata and model-related records.
+\item Connected frontend, backend, database, cloud storage, and model-inference components into an end-to-end application workflow.
+\item Worked on UI/UX design, application development, database management, and frontend-backend integration.
+\end{itemize}
+\section*{EDUCATION}
+\entry{Pusan National University --- Busan, South Korea}{}
+\role{Bachelor of Science in Computer Science \& Engineering}{Graduated August 21, 2026}
+Relevant coursework: Algorithms, Data Structures, Operating Systems, Web Programming, Computer Networks
+\vspace{3pt}
+\textbf{Korean:} TOPIK Level 4 \hspace{1em}
+\textbf{English:} Fluent \hspace{1em}
+\textbf{Russian:} Fluent \hspace{1em}
+\textbf{Kazakh:} Native
 \end{document}
