@@ -32,10 +32,23 @@ export interface Project {
   links: { repo?: string; demo?: string };
 }
 
+export interface Profile {
+  name: string;
+  location: string;
+  email: string;
+  summary: string;
+  role: L;
+  bio: L;
+  socials: SocialLink[];
+  skills: SkillGroup[];
+}
+
 export const profile = {
   name: "Daulet Suienish",
-  location: "Seoul, South Korea",
+  location: "Busan, South Korea",
   email: "dauletsuyenish2308@gmail.com",
+  summary:
+    "Full-stack software engineer with professional experience developing internal business systems, backend services, and cloud-based applications. Experienced in Java/Spring Boot, React/Next.js, TypeScript, Python, REST APIs, relational databases, and AWS. Strong background in product development, system integration, database design, and deploying applications across cloud and server environments.",
   role: {
     en: "Full-Stack Developer",
     ko: "풀스택(웹) 개발자",
@@ -53,10 +66,13 @@ export const profile = {
     { label: "TikTok", url: "https://www.tiktok.com/@dauletsuyenish" },
   ] as SocialLink[],
   skills: [
-    { category: "Frontend", items: ["React", "Next.js", "TypeScript", "TanStack Query", "Tailwind CSS"] },
-    { category: "Backend", items: ["Java", "Spring Boot", "JPA / Hibernate", "Node.js", "NestJS", "REST APIs"] },
-    { category: "Data & Messaging", items: ["PostgreSQL", "MySQL", "Redis", "Apache Kafka", "RabbitMQ"] },
-    { category: "Infra & Tooling", items: ["AWS", "Docker", "Kubernetes", "GitHub Actions", "CI/CD"] },
+    { category: "Languages", items: ["Java", "TypeScript", "JavaScript", "Python", "SQL", "C"] },
+    { category: "Frontend", items: ["React", "Next.js", "HTML", "CSS", "TanStack Query", "Tailwind CSS"] },
+    { category: "Backend", items: ["Spring Boot", "JPA/Hibernate", "Node.js", "NestJS", "Flask", "REST APIs"] },
+    { category: "Databases", items: ["PostgreSQL", "MariaDB", "MySQL", "Redis", "Neon Postgres"] },
+    { category: "Cloud & Infrastructure", items: ["AWS EC2", "AWS S3", "Vercel", "Docker", "Kubernetes", "GitHub Actions", "CI/CD"] },
+    { category: "Messaging & APIs", items: ["Apache Kafka", "RabbitMQ", "third-party API integration"] },
+    { category: "Other", items: ["Git", "GitHub", "serverless applications", "distributed rate limiting", "data analysis"] },
   ] as SkillGroup[],
 };
 
@@ -69,14 +85,17 @@ export const experience: ExperienceItem[] = [
       ko: "풀스택 개발자 & 기술 프로젝트 리드 (계약직)",
       ru: "Full-Stack разработчик и руководитель технических проектов (контракт)",
     },
-    period: "2025 — 2026",
+    period: "Jan 2025 — Jun 2026",
     description: {
       en: [
-        "Initially brought in to maintain the official regional gov.kz web portal — proactively identified deeper operational inefficiencies and independently proposed a custom internal software solution. Leadership approved it.",
-        "Built a full-stack automation system that digitized legacy paper-based databases and automated certificate issuance, eliminating manual data entry and cutting document processing time dramatically for consular staff.",
-        "Recognized by the Consul General for analytical and execution skills; scope expanded to lead all internal digital transformation (DX) initiatives across the consulate.",
-        "Acted as the technical-to-diplomatic bridge: led negotiations with external vendors, conducted business systems analysis, and defined technical roadmaps for DX projects — in a B2G environment.",
-        "Applied data analysis to identify operational bottlenecks and delivered data-backed recommendations to leadership that improved overall consulate workflow efficiency.",
+        "Designed and developed an internal web-based system that automated the generation of multiple consular certificates and official documents.",
+        "Reduced the time required to prepare one certificate from approximately 15 minutes to 1–2 minutes, depending on the document type.",
+        "Built application functionality for document generation, database management, document history, and automated PDF output.",
+        "Created a searchable database of issued documents, allowing consulate employees to verify document data, issuance dates, and related information from their own computers.",
+        "Developed an automated monthly reporting workflow that compiled document records according to Ministry of Foreign Affairs reporting requirements.",
+        "Delivered a secure local-network application because the system handled sensitive citizen information and was not intended for public internet access.",
+        "Improved administrative efficiency across the consulate and significantly reduced the monthly reporting workload of the Vice-Consul.",
+        "Conducted business systems analysis, identified workflow bottlenecks, and translated operational requirements into practical software solutions.",
       ],
       ko: [
         "처음에는 공식 지역 gov.kz 웹 포털 유지보수를 담당했으나, 운영 비효율을 주도적으로 발견하고 맞춤형 내부 소프트웨어 솔루션을 독자적으로 제안 — 리더십의 승인을 받았습니다.",
@@ -98,15 +117,18 @@ export const experience: ExperienceItem[] = [
     type: "work",
     org: "Tinker Tech",
     title: { en: "Full-Stack / Back-End Developer", ko: "풀스택 / 백엔드 개발자", ru: "Full-Stack / Back-End разработчик" },
-    period: "2024 — 2026",
+    period: "Jul 2024 — Jul 2026",
     description: {
       en: [
-        "Architected high-concurrency microservices for fintech platforms using Java Spring Boot + JPA — fault tolerance and transaction integrity were non-negotiable requirements.",
-        "Built responsive, data-heavy frontends with React, TypeScript, and Next.js; applied clean component architecture and TanStack Query for efficient server state management.",
-        "Designed event-driven pipelines with Apache Kafka and RabbitMQ to decouple services and integrate third-party APIs (KYC verification, telematics).",
-        "Cut average API response times by 30%+ through strategic Redis caching and PostgreSQL query optimization.",
-        "Containerized and orchestrated services on AWS using Docker + Kubernetes; maintained zero-downtime CI/CD pipelines via GitHub Actions.",
-        "Operated fully remote across time zones, owning deliverables and code reviews independently while completing a full-time university degree — no supervision needed.",
+        "Joined initially as a paid software-development intern and transitioned to full-time employment after two months based on technical performance and fit with the company's engineering work.",
+        "Contributed to approximately three projects in depth and supported an additional four to five projects across different client and outsourcing engagements.",
+        "Developed backend services for fintech and business applications using Java, Spring Boot, JPA, and Hibernate.",
+        "Built frontend applications with React, TypeScript, and Next.js using reusable components and TanStack Query for server-state management.",
+        "Designed and integrated REST APIs and service-to-service communication for application features and third-party platforms.",
+        "Improved average API response times by more than 30% through Redis caching, PostgreSQL query optimization, and backend performance improvements.",
+        "Worked with event-driven architectures and messaging systems, including Apache Kafka and RabbitMQ, to support asynchronous processing and communication between services.",
+        "Used Docker, AWS, Kubernetes, and GitHub Actions to support application deployment, environment management, and CI/CD workflows.",
+        "Collaborated remotely with developers across multiple projects, contributing to implementation, debugging, code reviews, and delivery of production features.",
       ],
       ko: [
         "Java Spring Boot + JPA를 사용해 핀테크 플랫폼을 위한 고동시성 마이크로서비스 설계 — 장애 허용성과 트랜잭션 무결성은 선택이 아닌 필수 요건이었습니다.",
@@ -130,14 +152,13 @@ export const experience: ExperienceItem[] = [
     type: "work",
     org: "KazMicroFinance (KMF)",
     title: { en: "Data Analytics Intern", ko: "데이터 분석 인턴", ru: "Стажёр-аналитик данных" },
-    period: "2020",
+    period: "Jun 2020 — Dec 2020",
     description: {
       en: [
-        "Wrote and optimized complex SQL queries to extract, transform, and aggregate high-volume transactional and credit portfolio data across enterprise relational databases.",
-        "Automated routine data cleaning and weekly reporting workflows with Python (Pandas / NumPy), cutting manual processing time by 40% and eliminating human error.",
-        "Built interactive Power BI dashboards visualizing branch-level KPIs, loan portfolio performance, and customer repayment trends — used directly by executive leadership.",
-        "Performed exploratory data analysis (EDA) on micro-loan performance metrics to support senior risk analysts in evaluating credit scoring and borrower behavior.",
-        "Connected Business Analytics coursework from IITU with real financial data — translating complex business logic into structured, actionable analytical reports.",
+        "Wrote SQL queries to extract, transform, and aggregate transactional and credit-portfolio data.",
+        "Automated data cleaning and weekly reporting using Python, Pandas, and NumPy, reducing manual processing time by approximately 40%.",
+        "Built Power BI dashboards for branch-level KPIs and loan-portfolio performance.",
+        "Performed exploratory data analysis to support credit-scoring evaluation and business reporting.",
       ],
       ko: [
         "엔터프라이즈 관계형 데이터베이스에서 대용량 거래 및 신용 포트폴리오 데이터를 추출·변환·집계하는 복잡한 SQL 쿼리 작성 및 최적화.",
@@ -162,9 +183,9 @@ export const experience: ExperienceItem[] = [
     period: "2021 — 2026",
     description: {
       en: [
-        "Graduated from one of South Korea's top national universities (부산대학교), majoring in Computer Science & Engineering.",
-        "Studied core CS fundamentals: algorithms, data structures, operating systems, database systems, and computer networks.",
-        "Completed coursework in software engineering, object-oriented design, and systems programming — in a forth language.",
+        "Graduated August 21, 2026.",
+        "Relevant coursework: Algorithms, Data Structures, Operating Systems, Web Programming, Computer Networks.",
+        "Korean: TOPIK Level 4 | English: Fluent | Russian: Fluent | Kazakh: Native.",
       ],
       ko: [
         "부산대학교 컴퓨터공학부 졸업.",

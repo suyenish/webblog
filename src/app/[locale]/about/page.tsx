@@ -50,6 +50,16 @@ export default async function ResumePage({
         </div>
       </Reveal>
 
+      {/* Summary */}
+      <Reveal delay={0.04}>
+        <section className="mt-10">
+          <h2 className="border-b border-foreground pb-0.5 font-mono text-sm font-bold uppercase tracking-widest">
+            Summary
+          </h2>
+          <p className="mt-4 text-sm text-muted leading-relaxed">{profile.summary}</p>
+        </section>
+      </Reveal>
+
       {/* Education */}
       <Reveal delay={0.05}>
         <section className="mt-10">
@@ -115,7 +125,31 @@ export default async function ResumePage({
             Projects
           </h2>
           <div className="mt-4 space-y-5">
-            {projects.map((p) => (
+            {/* Portfolio entry (hardcoded) */}
+            <div>
+              <div className="flex items-baseline justify-between gap-4">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="font-semibold">Personal Portfolio &amp; Blog</span>
+                  <span className="text-xs text-muted">— Next.js 16, TypeScript, Neon Postgres, Upstash Redis, Vercel</span>
+                </div>
+                <span className="shrink-0 font-mono text-xs text-muted">2026</span>
+              </div>
+              <ul className="mt-1.5 space-y-0.5">
+                {[
+                  "Built a multilingual portfolio and blog in English, Korean, and Russian, including project showcases, a resume page, and a guestbook.",
+                  "Implemented persistent blog post views and likes, along with guestbook functionality using Neon serverless Postgres.",
+                  "Added distributed rate limiting with an Upstash Redis sliding window to protect the guestbook API across serverless instances.",
+                  "Deployed the application to Vercel with a custom domain, using the Next.js App Router for static and dynamic routes.",
+                ].map((point, i) => (
+                  <li key={i} className="flex gap-2 text-sm text-muted">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {/* Filtered projects from profile */}
+            {projects.filter((p) => p.slug === "parkinsons-mri-detection").map((p) => (
               <div key={p.slug}>
                 <div className="flex items-baseline justify-between gap-4">
                   <div className="flex flex-wrap items-baseline gap-x-2">
