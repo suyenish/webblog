@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteTitle": "Daulet Suienish — Full-Stack разработчик",
-    "siteDescription": "Портфолио и блог Daulet Suienish — full-stack разработчика, который создаёт продукты от базы данных до интерфейса."
+    "siteTitle": "Daulet Suienish — Back-End разработчик",
+    "siteDescription": "Портфолио и блог Daulet Suienish — back-end разработчика, который создаёт надёжные серверные системы на Node.js/NestJS, TypeScript и Go."
   },
   "nav": {
     "home": "Главная",
@@ -12,9 +12,9 @@
     "contact": "Контакты"
   },
   "hero": {
-    "eyebrow": "Full-Stack разработчик",
+    "eyebrow": "Back-End разработчик",
     "greeting": "Привет, я",
-    "pitch": "Я проектирую и создаю продукты целиком — от схемы базы данных до выверенного интерфейса. Этот сайт — моё портфолио и блог одновременно.",
+    "pitch": "Я создаю и поддерживаю серверные системы — API, событийно-ориентированные микросервисы и модели данных на Node.js, NestJS и Go. Этот сайт — моё портфолио и блог одновременно.",
     "ctaProjects": "Смотреть работы",
     "ctaContact": "Связаться",
     "scroll": "Листайте вниз"

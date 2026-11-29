@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteTitle": "Daulet Suienish — Full-Stack Developer",
-    "siteDescription": "Portfolio and blog of Daulet Suienish, a full-stack developer building fast, thoughtful products end to end."
+    "siteTitle": "Daulet Suienish — Back-End Developer",
+    "siteDescription": "Portfolio and blog of Daulet Suienish, a back-end developer building reliable server-side systems in Node.js/NestJS, TypeScript and Go."
   },
   "nav": {
     "home": "Home",
@@ -12,9 +12,9 @@
     "contact": "Contact"
   },
   "hero": {
-    "eyebrow": "Full-Stack Developer",
+    "eyebrow": "Back-End Developer",
     "greeting": "Hi, I'm",
-    "pitch": "I design and ship products end to end — from database schema to pixel-perfect UI. This site is both my portfolio and my blog.",
+    "pitch": "I build and run server-side systems — APIs, event-driven microservices and data models in Node.js, NestJS and Go. This site is both my portfolio and my blog.",
     "ctaProjects": "View my work",
     "ctaContact": "Get in touch",
     "scroll": "Scroll"

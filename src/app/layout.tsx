@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Daulet Suienish — Full-Stack Developer",
+  title: "Daulet Suienish — Back-End Developer",
   description:
-    "Portfolio and blog of Daulet Suienish, a full-stack developer building fast, thoughtful products end to end.",
+    "Portfolio and blog of Daulet Suienish, a back-end developer building reliable server-side systems in Node.js/NestJS, TypeScript and Go.",
 };
 
 const THEME_INIT = `

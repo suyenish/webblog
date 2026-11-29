@@ -1,15 +1,15 @@
 ---
 title: "How This Site Works: Next.js, Custom i18n, and a Tiny Backend"
 date: "2026-08-27"
-excerpt: "A tour of the stack behind this portfolio — routing, translations, and a SQLite-backed guestbook."
+excerpt: "A tour of the stack behind this portfolio — routing, translations, and a Postgres-backed guestbook."
 tags: ["nextjs", "typescript", "architecture"]
 ---
 
-A quick tour of the stack, for anyone curious (or evaluating me for a full-stack role — hi 👋).
+A quick tour of the stack, for anyone curious (or evaluating me for a back-end role — hi 👋).
 
 ## Routing & translations
 
-Every route lives under an `app/[locale]/...` segment, where `locale` is one of `en`, `ko`, or `ru`. A small `middleware.ts` inspects the `Accept-Language` header on the first visit and redirects `/` to the right locale; after that, a `LocaleSwitcher` component swaps the segment while keeping you on the same page.
+Every route lives under an `app/[locale]/...` segment, where `locale` is one of `en`, `ko`, or `ru`. A small `proxy.ts` inspects the `Accept-Language` header on the first visit and redirects `/` to the right locale; after that, a `LocaleSwitcher` component swaps the segment while keeping you on the same page.
 
 UI strings live in per-locale JSON dictionaries rather than a heavier i18n framework:
 
@@ -27,7 +27,7 @@ Posts are `.mdx` files under `content/blog/<locale>/<slug>.mdx`, parsed with `gr
 
 ## A real backend
 
-The view counter, like button, and [guestbook](/en/guestbook) are backed by an embedded SQLite database (`better-sqlite3`) and a few route handlers under `app/api`. Nothing fancy — a `post_stats` table for views and likes, a `post_likes` table to stop the same visitor from liking a post fifty times, and a `guestbook` table with a light rate limit per IP. It's a small surface, but a real one: persisted state, validated input, and endpoints you can actually curl.
+The view counter, like button, and [guestbook](/en/guestbook) are backed by serverless Postgres on Neon and a few route handlers under `app/api`. Nothing fancy — a `post_stats` table for views and likes, a `post_likes` table to stop the same visitor from liking a post fifty times, and a `guestbook` table. Guestbook posts are rate-limited per IP with an Upstash Redis sliding window, so the limit holds across every serverless instance instead of living in one process's memory. It's a small surface, but a real one: persisted state, validated input, and endpoints you can actually curl.
 
 ## Motion
 
