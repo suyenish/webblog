@@ -250,6 +250,63 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "allergy-watch",
+    title: "AllergyWatch",
+    tagline: {
+      en: "Real-time pollen & weather dashboard with live-streamed AI allergy recommendations.",
+      ko: "실시간 꽃가루 및 날씨 대시보드 — AI 알레르기 추천을 스트리밍으로 제공.",
+      ru: "Дашборд пыльцы и погоды в реальном времени с AI-рекомендациями через стриминг.",
+    },
+    description: {
+      en: "Search any city or use your GPS location to get live pollen levels (alder, birch, grass, ragweed, and more), weather conditions, UV index, and European Air Quality Index — all from the Open-Meteo API. Once data loads, a Google Gemini-powered analysis streams in via SSE, giving a structured allergy risk assessment, the main triggers for that day, the best time to go outside, and specific recommendations. The interesting engineering challenge here was the SSE streaming pipeline: the backend reads the Gemini stream chunk-by-chunk and forwards it to the client in real time, so the AI response feels instant rather than waiting for a full generation.",
+      ko: "도시를 검색하거나 GPS 위치를 사용해 실시간 꽃가루 수치(오리나무, 자작나무, 풀, 쑥, 두드러기쑥 등), 날씨 상태, UV 지수, 유럽 대기질 지수를 확인할 수 있습니다. Open-Meteo API 기반입니다. 데이터가 로드되면 Google Gemini가 SSE를 통해 구조화된 알레르기 위험 평가, 당일 주요 유발 요인, 외출 최적 시간대, 구체적인 권장 사항을 실시간으로 스트리밍합니다. 핵심 엔지니어링 과제는 SSE 스트리밍 파이프라인이었습니다 — 백엔드가 Gemini 스트림을 청크 단위로 읽어 클라이언트에 실시간으로 전달해 전체 생성을 기다리지 않고 즉각적인 응답을 구현했습니다.",
+      ru: "Поиск по городу или GPS-определение местоположения — и вы получаете актуальные данные об уровне пыльцы (ольха, берёза, трава, полынь, амброзия и др.), погоде, UV-индексе и европейском AQI через Open-Meteo API. После загрузки данных Google Gemini через SSE стримит структурированную оценку аллергического риска, главные триггеры дня, оптимальное время для прогулки и конкретные рекомендации. Основной инженерный вызов — SSE-стриминг-пайплайн: бэкенд читает поток Gemini по чанкам и пересылает клиенту в реальном времени, так что ответ AI ощущается мгновенным.",
+    },
+    role: { en: "Full-Stack Developer", ko: "풀스택 개발자", ru: "Full-Stack разработчик" },
+    tech: ["React", "TypeScript", "Node.js", "Express", "Google Gemini API", "SSE", "Open-Meteo API", "Tailwind CSS"],
+    year: "2025",
+    featured: true,
+    links: { repo: "https://github.com/suyenish/allergy-watch", demo: "" },
+  },
+  {
+    slug: "smart-climate-controller",
+    title: "Smart Room Climate Controller",
+    tagline: {
+      en: "A microcontroller-based device that autonomously regulates room humidity and temperature.",
+      ko: "실내 습도와 온도를 자율적으로 제어하는 마이크로컨트롤러 기반 장치.",
+      ru: "Устройство на микроконтроллере для автономного управления влажностью и температурой в комнате.",
+    },
+    description: {
+      en: "A hardware-software project built from scratch — no off-the-shelf automation board. The device continuously monitors room temperature and humidity via integrated sensors. When humidity drops below threshold, it activates a humidifier; when temperature exceeds the safe limit, it triggers the ventilation system. The firmware was written in C, coordinating multiple sensors and actuators on a custom-designed circuit. The real challenge was writing reliable real-time logic in C without an OS — every edge case in sensor drift and actuator timing had to be handled explicitly.",
+      ko: "기성품 자동화 보드 없이 처음부터 직접 설계한 하드웨어-소프트웨어 프로젝트입니다. 장치는 통합 센서를 통해 실내 온도와 습도를 지속적으로 모니터링합니다. 습도가 임계값 이하로 떨어지면 가습기를 작동시키고, 온도가 안전 한계를 초과하면 환기 시스템을 구동합니다. 펌웨어는 C로 작성되었으며, 맞춤 설계된 회로에서 여러 센서와 액추에이터를 통합 제어합니다. 가장 어려웠던 점은 OS 없이 C로 신뢰할 수 있는 실시간 로직을 작성하는 것이었습니다 — 센서 드리프트와 액추에이터 타이밍의 모든 엣지 케이스를 명시적으로 처리해야 했습니다.",
+      ru: "Аппаратно-программный проект, собранный с нуля — без готовых плат автоматизации. Устройство непрерывно отслеживает температуру и влажность в комнате через встроенные датчики. При падении влажности ниже порога активируется увлажнитель; при превышении безопасной температуры — включается вентиляция. Прошивка написана на C и управляет несколькими датчиками и исполнительными устройствами на самостоятельно разработанной схеме. Главной сложностью было написание надёжной логики реального времени на C без ОС — каждый крайний случай дрейфа датчиков и таймингов актуаторов требовал явной обработки.",
+    },
+    role: { en: "Embedded Systems Developer", ko: "임베디드 시스템 개발자", ru: "Разработчик встраиваемых систем" },
+    tech: ["C", "Microcontroller", "Embedded Systems", "Sensors", "Circuit Design"],
+    year: "2024",
+    featured: true,
+    links: { repo: "", demo: "" },
+  },
+  {
+    slug: "assistive-obstacle-navigator",
+    title: "Assistive Obstacle Navigation Device",
+    tagline: {
+      en: "A wearable device that gives real-time haptic and audio feedback to help users navigate around obstacles.",
+      ko: "장애물 감지 시 실시간 햅틱·음향 피드백을 제공하는 보조 웨어러블 탐색 장치.",
+      ru: "Носимое устройство с тактильной и звуковой обратной связью для навигации вокруг препятствий в реальном времени.",
+    },
+    description: {
+      en: "An embedded systems project with a real user at the center. The device detects obstacles within a 180° arc using ultrasonic sensors and measures the distance to each object in real time. When something is in range, it delivers haptic (vibration) and audio feedback calibrated to distance — the closer the obstacle, the stronger and faster the signal. The challenge was designing for single-hand operation while keeping latency low enough that feedback felt immediate, not delayed. Iterated on the physical design based on actual end-user testing, which changed the form factor significantly from the initial prototype.",
+      ko: "실제 사용자를 중심에 둔 임베디드 시스템 프로젝트입니다. 초음파 센서를 사용해 180° 범위 내 장애물을 감지하고 각 물체까지의 거리를 실시간으로 측정합니다. 감지 범위 내 물체가 있을 때 거리에 맞게 보정된 햅틱(진동)과 음향 피드백을 제공합니다 — 장애물이 가까울수록 신호가 강하고 빨라집니다. 가장 어려운 점은 피드백이 즉각적으로 느껴질 만큼 지연을 낮게 유지하면서 한 손 조작이 가능하도록 설계하는 것이었습니다. 실제 최종 사용자 테스트를 기반으로 물리적 설계를 반복 개선했으며, 초기 프로토타입에서 폼팩터가 크게 변경되었습니다.",
+      ru: "Проект встраиваемых систем с реальным пользователем в центре. Устройство обнаруживает препятствия в 180° дуге с помощью ультразвуковых датчиков и в реальном времени измеряет расстояние до каждого объекта. При обнаружении объекта в зоне действия устройство подаёт тактильную (вибрация) и звуковую обратную связь, откалиброванную по расстоянию — чем ближе препятствие, тем сильнее и чаще сигнал. Задача состояла в том, чтобы обеспечить управление одной рукой при минимальной задержке — обратная связь должна ощущаться мгновенной. Физический дизайн многократно дорабатывался по результатам реального пользовательского тестирования, что существенно изменило форм-фактор по сравнению с первым прототипом.",
+    },
+    role: { en: "Embedded Systems Developer", ko: "임베디드 시스템 개발자", ru: "Разработчик встраиваемых систем" },
+    tech: ["C", "Microcontroller", "Ultrasonic Sensors", "Haptic Feedback", "Embedded Systems"],
+    year: "2023",
+    featured: false,
+    links: { repo: "", demo: "" },
+  },
 ];
 
 export function getFeaturedProjects(): Project[] {
